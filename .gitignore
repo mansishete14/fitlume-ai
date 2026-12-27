@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Raw downloaded datasets (keep ml/artifacts/ so Render can serve immediately!)
+data/raw/*.json.gz
+data/processed/*.pkl
+
+# Local SQLite database (contains user accounts)
+backend/data/*.db
+backend/data/*.db-journal
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.env
+.env.*

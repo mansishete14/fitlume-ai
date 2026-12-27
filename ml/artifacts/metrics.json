@@ -1,0 +1,579 @@
+{
+  "dataset": {
+    "total_reviews": 275334,
+    "total_customers": 153529,
+    "total_items": 7228,
+    "train_rows": 192693,
+    "val_rows": 41105,
+    "test_rows": 41536,
+    "sources": [
+      {
+        "source": "RentTheRunway",
+        "reviews": 192544,
+        "customers": 105571,
+        "items": 5850
+      },
+      {
+        "source": "ModCloth",
+        "reviews": 82790,
+        "customers": 47958,
+        "items": 1378
+      }
+    ],
+    "class_balance": [
+      {
+        "label": "Too Small",
+        "key": "small",
+        "count": 38753,
+        "pct": 14.1
+      },
+      {
+        "label": "Fit",
+        "key": "fit",
+        "count": 198815,
+        "pct": 72.2
+      },
+      {
+        "label": "Too Large",
+        "key": "large",
+        "count": 37766,
+        "pct": 13.7
+      }
+    ]
+  },
+  "models": [
+    {
+      "name": "Majority Baseline",
+      "accuracy": 0.7265,
+      "macro_f1": 0.2805,
+      "weighted_f1": 0.6114,
+      "log_loss": 3.7788,
+      "roc_auc_ovr": 0.5,
+      "per_class": {
+        "small": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5816
+        },
+        "fit": {
+          "precision": 0.7265,
+          "recall": 1.0,
+          "f1": 0.8416,
+          "support": 30175
+        },
+        "large": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5545
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          5816,
+          0
+        ],
+        [
+          0,
+          30175,
+          0
+        ],
+        [
+          0,
+          5545,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "Logistic Regression",
+      "accuracy": 0.5261,
+      "macro_f1": 0.4717,
+      "weighted_f1": 0.5589,
+      "log_loss": 0.975,
+      "roc_auc_ovr": 0.7286,
+      "per_class": {
+        "small": {
+          "precision": 0.2949,
+          "recall": 0.619,
+          "f1": 0.3995,
+          "support": 5816
+        },
+        "fit": {
+          "precision": 0.8325,
+          "recall": 0.4934,
+          "f1": 0.6196,
+          "support": 30175
+        },
+        "large": {
+          "precision": 0.294,
+          "recall": 0.6069,
+          "f1": 0.3961,
+          "support": 5545
+        }
+      },
+      "confusion_matrix": [
+        [
+          3600,
+          1525,
+          691
+        ],
+        [
+          7898,
+          14888,
+          7389
+        ],
+        [
+          709,
+          1471,
+          3365
+        ]
+      ]
+    },
+    {
+      "name": "Random Forest",
+      "accuracy": 0.5549,
+      "macro_f1": 0.496,
+      "weighted_f1": 0.5854,
+      "log_loss": 0.8893,
+      "roc_auc_ovr": 0.7513,
+      "per_class": {
+        "small": {
+          "precision": 0.3196,
+          "recall": 0.6202,
+          "f1": 0.4218,
+          "support": 5816
+        },
+        "fit": {
+          "precision": 0.8371,
+          "recall": 0.5279,
+          "f1": 0.6475,
+          "support": 30175
+        },
+        "large": {
+          "precision": 0.3129,
+          "recall": 0.633,
+          "f1": 0.4188,
+          "support": 5545
+        }
+      },
+      "confusion_matrix": [
+        [
+          3607,
+          1612,
+          597
+        ],
+        [
+          7133,
+          15930,
+          7112
+        ],
+        [
+          547,
+          1488,
+          3510
+        ]
+      ]
+    },
+    {
+      "name": "LightGBM (Balanced)",
+      "accuracy": 0.5449,
+      "macro_f1": 0.4926,
+      "weighted_f1": 0.5753,
+      "log_loss": 0.9004,
+      "roc_auc_ovr": 0.7566,
+      "per_class": {
+        "small": {
+          "precision": 0.3163,
+          "recall": 0.6374,
+          "f1": 0.4228,
+          "support": 5816
+        },
+        "fit": {
+          "precision": 0.8421,
+          "recall": 0.5069,
+          "f1": 0.6328,
+          "support": 30175
+        },
+        "large": {
+          "precision": 0.3115,
+          "recall": 0.6546,
+          "f1": 0.4221,
+          "support": 5545
+        }
+      },
+      "confusion_matrix": [
+        [
+          3707,
+          1509,
+          600
+        ],
+        [
+          7457,
+          15295,
+          7423
+        ],
+        [
+          555,
+          1360,
+          3630
+        ]
+      ]
+    },
+    {
+      "name": "LightGBM (Calibrated)",
+      "accuracy": 0.7427,
+      "macro_f1": 0.4483,
+      "weighted_f1": 0.6825,
+      "log_loss": 0.6461,
+      "roc_auc_ovr": 0.758,
+      "per_class": {
+        "small": {
+          "precision": 0.5933,
+          "recall": 0.159,
+          "f1": 0.2508,
+          "support": 5816
+        },
+        "fit": {
+          "precision": 0.7535,
+          "recall": 0.963,
+          "f1": 0.8455,
+          "support": 30175
+        },
+        "large": {
+          "precision": 0.6117,
+          "recall": 0.156,
+          "f1": 0.2486,
+          "support": 5545
+        }
+      },
+      "confusion_matrix": [
+        [
+          925,
+          4856,
+          35
+        ],
+        [
+          602,
+          29059,
+          514
+        ],
+        [
+          32,
+          4648,
+          865
+        ]
+      ],
+      "macro_f1_prior_adjusted": 0.4796
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "item_large_rate",
+      "importance": 0.2275
+    },
+    {
+      "feature": "item_small_rate",
+      "importance": 0.2128
+    },
+    {
+      "feature": "item_fit_bias",
+      "importance": 0.1562
+    },
+    {
+      "feature": "size_num",
+      "importance": 0.0562
+    },
+    {
+      "feature": "size_vs_expected",
+      "importance": 0.0505
+    },
+    {
+      "feature": "item_log_count",
+      "importance": 0.0481
+    },
+    {
+      "feature": "size_diff_usual",
+      "importance": 0.0371
+    },
+    {
+      "feature": "item_size_offset",
+      "importance": 0.0321
+    },
+    {
+      "feature": "age",
+      "importance": 0.0241
+    },
+    {
+      "feature": "user_usual_size",
+      "importance": 0.0213
+    },
+    {
+      "feature": "expected_size",
+      "importance": 0.0204
+    },
+    {
+      "feature": "bmi",
+      "importance": 0.0171
+    },
+    {
+      "feature": "weight_lbs",
+      "importance": 0.016
+    },
+    {
+      "feature": "bust_approx_in",
+      "importance": 0.0157
+    }
+  ],
+  "calibration_fit_class": [
+    {
+      "bin": "12\u201325%",
+      "predicted": 0.197,
+      "actual": 0.1458,
+      "count": 343
+    },
+    {
+      "bin": "25\u201337%",
+      "predicted": 0.3232,
+      "actual": 0.3285,
+      "count": 965
+    },
+    {
+      "bin": "37\u201350%",
+      "predicted": 0.4466,
+      "actual": 0.4704,
+      "count": 2296
+    },
+    {
+      "bin": "50\u201362%",
+      "predicted": 0.5718,
+      "actual": 0.583,
+      "count": 5590
+    },
+    {
+      "bin": "62\u201375%",
+      "predicted": 0.6938,
+      "actual": 0.6973,
+      "count": 10702
+    },
+    {
+      "bin": "75\u201387%",
+      "predicted": 0.815,
+      "actual": 0.8199,
+      "count": 17978
+    },
+    {
+      "bin": "87\u2013100%",
+      "predicted": 0.8977,
+      "actual": 0.8977,
+      "count": 3637
+    }
+  ],
+  "slices": {
+    "by_category": [
+      {
+        "category": "dress",
+        "count": 21610,
+        "macro_f1": 0.5063,
+        "fit_rate": 0.7291
+      },
+      {
+        "category": "gown",
+        "count": 6673,
+        "macro_f1": 0.5077,
+        "fit_rate": 0.7951
+      },
+      {
+        "category": "top",
+        "count": 4244,
+        "macro_f1": 0.4347,
+        "fit_rate": 0.6871
+      },
+      {
+        "category": "bottom",
+        "count": 2505,
+        "macro_f1": 0.4135,
+        "fit_rate": 0.7082
+      },
+      {
+        "category": "skirt",
+        "count": 257,
+        "macro_f1": 0.5008,
+        "fit_rate": 0.6926
+      },
+      {
+        "category": "jumpsuit",
+        "count": 1274,
+        "macro_f1": 0.4955,
+        "fit_rate": 0.7606
+      },
+      {
+        "category": "outerwear",
+        "count": 1322,
+        "macro_f1": 0.4434,
+        "fit_rate": 0.6694
+      },
+      {
+        "category": "other",
+        "count": 3651,
+        "macro_f1": 0.4285,
+        "fit_rate": 0.6549
+      }
+    ],
+    "by_body_type": [
+      {
+        "body_type": "hourglass",
+        "count": 8296,
+        "macro_f1": 0.512,
+        "fit_rate": 0.7453
+      },
+      {
+        "body_type": "athletic",
+        "count": 6668,
+        "macro_f1": 0.5294,
+        "fit_rate": 0.7472
+      },
+      {
+        "body_type": "pear",
+        "count": 3486,
+        "macro_f1": 0.507,
+        "fit_rate": 0.7269
+      },
+      {
+        "body_type": "petite",
+        "count": 3424,
+        "macro_f1": 0.497,
+        "fit_rate": 0.7538
+      },
+      {
+        "body_type": "full bust",
+        "count": 2160,
+        "macro_f1": 0.4941,
+        "fit_rate": 0.7301
+      },
+      {
+        "body_type": "straight & narrow",
+        "count": 2110,
+        "macro_f1": 0.5291,
+        "fit_rate": 0.7346
+      },
+      {
+        "body_type": "apple",
+        "count": 650,
+        "macro_f1": 0.4775,
+        "fit_rate": 0.7108
+      },
+      {
+        "body_type": "unknown",
+        "count": 14742,
+        "macro_f1": 0.4523,
+        "fit_rate": 0.6991
+      }
+    ]
+  },
+  "size_scale": [
+    {
+      "label": "XS (0)",
+      "short": "0",
+      "letter": "XS",
+      "size_num": 1,
+      "count": 11499,
+      "median_weight_lbs": 113.0,
+      "median_height_in": 64.0,
+      "median_bra_band": 32.0
+    },
+    {
+      "label": "XS (2)",
+      "short": "2",
+      "letter": "XS",
+      "size_num": 4,
+      "count": 23421,
+      "median_weight_lbs": 120.0,
+      "median_height_in": 64.0,
+      "median_bra_band": 34.0
+    },
+    {
+      "label": "S (4)",
+      "short": "4",
+      "letter": "S",
+      "size_num": 8,
+      "count": 33430,
+      "median_weight_lbs": 130.0,
+      "median_height_in": 65.0,
+      "median_bra_band": 34.0
+    },
+    {
+      "label": "M (6)",
+      "short": "6",
+      "letter": "M",
+      "size_num": 12,
+      "count": 20585,
+      "median_weight_lbs": 138.0,
+      "median_height_in": 66.0,
+      "median_bra_band": 34.0
+    },
+    {
+      "label": "M (8)",
+      "short": "8",
+      "letter": "M",
+      "size_num": 14,
+      "count": 11177,
+      "median_weight_lbs": 140.0,
+      "median_height_in": 66.0,
+      "median_bra_band": 34.0
+    },
+    {
+      "label": "L (10)",
+      "short": "10",
+      "letter": "L",
+      "size_num": 16,
+      "count": 14565,
+      "median_weight_lbs": 145.0,
+      "median_height_in": 66.0,
+      "median_bra_band": 34.0
+    },
+    {
+      "label": "L (12)",
+      "short": "12",
+      "letter": "L",
+      "size_num": 20,
+      "count": 14368,
+      "median_weight_lbs": 155.0,
+      "median_height_in": 66.0,
+      "median_bra_band": 36.0
+    },
+    {
+      "label": "XL (14)",
+      "short": "14",
+      "letter": "XL",
+      "size_num": 24,
+      "count": 7758,
+      "median_weight_lbs": 168.0,
+      "median_height_in": 66.0,
+      "median_bra_band": 36.0
+    },
+    {
+      "label": "XL (16)",
+      "short": "16",
+      "letter": "XL",
+      "size_num": 28,
+      "count": 2901,
+      "median_weight_lbs": 180.0,
+      "median_height_in": 66.0,
+      "median_bra_band": 36.0
+    },
+    {
+      "label": "XXL (18)",
+      "short": "18",
+      "letter": "XXL",
+      "size_num": 32,
+      "count": 878,
+      "median_weight_lbs": 190.0,
+      "median_height_in": 65.0,
+      "median_bra_band": 38.0
+    }
+  ],
+  "training_seconds": 98.0
+}
